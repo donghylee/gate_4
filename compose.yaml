@@ -1,0 +1,11 @@
+# 도커로 서버 켜기: docker compose up -d --build → http://localhost:3000 (README 의 "도커로 켜기")
+services:
+  web:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      PORT: 3000
+    env_file:
+      - path: .env
+        format: raw   # 비밀번호에 $ 가 있어도 적힌 그대로 (값에 따옴표는 쓰지 않기)
+    restart: unless-stopped   # 서버가 멈추거나 컴퓨터를 다시 켜도 저절로 켜짐. 로그인·채팅을 메모리에 두므로 한 대만

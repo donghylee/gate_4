@@ -27,6 +27,18 @@ backend/.venv/Scripts/python -m backend.main
 
 **점검**: `backend/.venv/Scripts/python -m backend.test_backend` (AI·DB 를 부르지 않음), `npm --prefix frontend test` (점수·별점·기록)
 
+## 도커로 켜기
+Python·Node 를 설치하지 않아도 Docker Desktop 과 `.env` 만 있으면 켜져요 (`compose.yaml`). 화면 묶기부터 서버 켜기까지 한 번에 해요.
+```powershell
+docker compose up -d --build
+```
+→ http://localhost:3000. 코드를 고치거나 pull 로 받은 뒤에도 같은 명령. 끄기 `docker compose down`, 기록 보기 `docker compose logs -f`
+
+- 끄지 않으면 도커를 다시 켤 때 저절로 켜져요. 위의 방법으로 켠 서버와 같은 3000번이라 둘 중 하나만 켜기.
+- DB 는 들어 있지 않아요. `.env` 에 적힌 클라우드 DB 를 써요. 내 컴퓨터 MySQL 을 쓰려면 `.env` 에 `DB_HOST=host.docker.internal`, `DB_SSL=0`.
+- `.env` 의 값에는 따옴표를 쓰지 않기 (적힌 그대로 넘어감).
+- 도커로 켜면 모두 바깥에서 온 접속으로 봐요. 그래서 API 설명서(`/docs`)는 안 열리고 AI 사용 횟수 제한이 걸려요.
+
 ## 배포
 루트의 `Dockerfile` 이 화면 묶기부터 서버 켜기까지 다 해요. Render, Railway 처럼 **서버를 계속 켜 두는 서비스**에 저장소를 연결하면 돼요. 로그인·채팅을 메모리에 두므로 서버는 **한 대만** 켜기 (자동으로 늘리는 기능은 끄기).
 
